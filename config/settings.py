@@ -12,25 +12,25 @@ TAVILY_API_KEY = os.getenv("TAVILY_API_KEY", "")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY", "")
 
 MODELS = {
-    "LLaMA 3.3 70B (Groq)": {
+    "GPT-OSS 120B (Groq)": {
         "provider": "groq",
-        "model_id": "llama-3.3-70b-versatile",
-        "context_window": 128000,
-        "cost_per_1m_input": 0.59,
-        "cost_per_1m_output": 0.79,
+        "model_id": "openai/gpt-oss-120b",
+        "context_window": 131072,
+        "cost_per_1m_input": 0.15,
+        "cost_per_1m_output": 0.60,
         "free_tier": True,
     },
-    "LLaMA 3.1 8B (Groq)": {
+    "GPT-OSS 20B (Groq)": {
         "provider": "groq",
-        "model_id": "llama-3.1-8b-instant",
-        "context_window": 128000,
-        "cost_per_1m_input": 0.05,
-        "cost_per_1m_output": 0.10,
+        "model_id": "openai/gpt-oss-20b",
+        "context_window": 131072,
+        "cost_per_1m_input": 0.075,
+        "cost_per_1m_output": 0.30,
         "free_tier": True,
     },
-    "Qwen 3 32B (Groq)": {
+    "Qwen 3.8 27B (Groq)": {
         "provider": "groq",
-        "model_id": "qwen/qwen3-32b",
+        "model_id": "qwen/qwen3.8-27b",
         "context_window": 131072,
         "cost_per_1m_input": 0.29,
         "cost_per_1m_output": 0.59,
@@ -38,7 +38,7 @@ MODELS = {
     },
 }
 
-DEFAULT_MODEL = "LLaMA 3.3 70B (Groq)"
+DEFAULT_MODEL = "GPT-OSS 120B (Groq)"
 
 CHUNK_SIZE        = 1000
 CHUNK_OVERLAP     = 150

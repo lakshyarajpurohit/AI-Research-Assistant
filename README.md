@@ -44,8 +44,8 @@ Built for the Webvory AI Researcher / AI Innovation Engineer technical assignmen
 |---|---|
 | 📄 **Multi-format Ingestion** | PDF (pdfplumber + PyPDFLoader fallback), URL scraping, TXT, DOCX |
 | 🔍 **MMR Retrieval** | ChromaDB with Maximal Marginal Relevance — reduces redundant chunks |
-| 🤖 **Multi-Model Toggle** | LLaMA 3.3 70B · LLaMA 3.1 8B · Qwen 3 32B — all via Groq free tier |
-| ✅ **Critic Validation** | LLaMA 3.3 70B validates every answer — confidence score 0–100% |
+| 🤖 **Multi-Model Toggle** | GPT-OSS 120B · GPT-OSS 20B · Qwen 3.8 27B — all via Groq free tier |
+| ✅ **Critic Validation** | GPT-OSS 20B validates every answer — confidence score 0–100% |
 | 🌐 **Live Web Search** | Tavily API augments document knowledge with real-time results |
 | 📋 **Document Summarizer** | Structured summaries with Overview, Findings, Conclusions sections |
 | 🔗 **Cross-Doc Synthesis** | Identifies themes, contradictions, and gaps across multiple documents |
@@ -78,13 +78,13 @@ Built for the Webvory AI Researcher / AI Innovation Engineer technical assignmen
                            ▼
 ┌─────────────────────────────────────────────────────────────┐
 │  NODE 3 — synthesize_node                                   │
-│  LLaMA 3.3 70B via Groq · cited answer [1][W1]...           │
+│  GPT-OSS 120B via Groq · cited answer [1][W1]...           │
 └──────────────────────────┬──────────────────────────────────┘
                            │
                            ▼
 ┌─────────────────────────────────────────────────────────────┐
 │  NODE 4 — critic_node                                       │
-│  LLaMA 3.3 70B via Groq · confidence score · JSON verdict   │
+│  GPT-OSS 120B via Groq · confidence score · JSON verdict   │
 └──────────────────────────┬──────────────────────────────────┘
                            │
                            ▼
@@ -198,9 +198,9 @@ ai-research-assistant/
 | Layer | Technology | Why |
 |---|---|---|
 | **Orchestration** | LangGraph 0.4.7 | Deterministic 4-node state machine — guarantees execution order |
-| **LLM (Primary)** | Groq + LLaMA 3.3 70B | 500–800 T/s · near-GPT-4 quality · free tier |
-| **LLM (Fast)** | Groq + LLaMA 3.1 8B | Lightweight tasks · fastest inference |
-| **LLM (Compare)** | Groq + Qwen 3 32B | Multi-model comparison · strong reasoning |
+| **LLM (Primary)** | Groq + GPT-OSS 120B | High-accuracy synthesis & citations · free tier |
+| **LLM (Fast)** | Groq + GPT-OSS 20B | Lightweight JSON critique & fast inference |
+| **LLM (Compare)** | Groq + Qwen 3.8 27B | Multi-model comparison · strong reasoning |
 | **Vector Store** | ChromaDB 0.6.3 | Local persistent storage · no setup required |
 | **Embeddings** | ONNX (built-in) | all-MiniLM-L6-v2 · zero API calls · no PyTorch |
 | **Web Search** | Tavily API | Advanced research search · 1,000 free/month |
@@ -216,9 +216,9 @@ ai-research-assistant/
 
 | Component | Free Tier |
 |---|---|
-| Groq LLaMA 3.3 70B | 14,400 req/day · no credit card |
-| Groq LLaMA 3.1 8B | 14,400 req/day · no credit card |
-| Groq Qwen 3 32B | 14,400 req/day · no credit card |
+| Groq GPT-OSS 120B | Free tier · no credit card |
+| Groq GPT-OSS 20B | Free tier · no credit card |
+| Groq Qwen 3.8 27B | Free tier · no credit card |
 | ChromaDB | Local · open-source · free forever |
 | ONNX Embeddings | Local · no API · no quota |
 | Tavily Search | 1,000 searches/month free |
@@ -252,7 +252,7 @@ The architecture is fully model-agnostic. Switching to GPT-4o or Claude in produ
 
 ```python
 # Current (free tier)
-llm = get_llm("LLaMA 3.3 70B (Groq)")
+llm = get_llm("GPT-OSS 120B (Groq)")
 
 # Production upgrade — one line change
 llm = get_llm("GPT-4o (OpenAI)")      # add to settings.py

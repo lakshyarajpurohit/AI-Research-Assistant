@@ -8,6 +8,7 @@ Architecture:
 """
 import os
 import streamlit as st
+from tools.summarizer import summarize_document, generate_cross_document_synthesis, SUMMARIZER_MODEL
 
 st.set_page_config(
     page_title="AI Research Assistant",
@@ -143,7 +144,7 @@ with tab_summarize:
 
     st.markdown("#### Options")
     st.caption(
-        "Model Execution Context: Llama 3.3 70B via Gemini Flash Assistant Workflow"
+        "Model Execution Context: GPT-OSS 120B via Groq Assistant Workflow"
     )
 
     # Generate Summary
@@ -155,6 +156,7 @@ with tab_summarize:
         with st.spinner("Summarizing with Gemini Flash..."):
             summary = summarize_document(doc_text, doc_name)
 
+        st.session_state.cost_tracker.log_call(SUMMARIZER_MODEL, doc_text, summary)
         st.session_state["generated_summary"] = summary
         st.session_state["generated_doc_name"] = doc_name
 
@@ -230,6 +232,13 @@ with tab_summarize:
                     st.session_state.synthesis_docs
                 )
 
+            combined_input = "\n\n".join(
+                d["summary"] for d in st.session_state.synthesis_docs
+            )
+            st.session_state.cost_tracker.log_call(
+                SUMMARIZER_MODEL, combined_input, synthesis
+            )
+
             st.markdown("---")
             st.markdown(synthesis)
 
@@ -268,6 +277,9 @@ with tab_compare:
                     use_web_search=use_web,
                     model_name=model_a
                 )
+            st.session_state.cost_tracker.log_call(
+                model_a, cmp_query, res_a["answer"]
+            )
             render_answer(res_a)
 
         with col_b:
@@ -278,6 +290,9 @@ with tab_compare:
                     use_web_search=use_web,
                     model_name=model_b
                 )
+            st.session_state.cost_tracker.log_call(
+                model_b, cmp_query, res_b["answer"]
+            )
             render_answer(res_b)
 
         # Score comparison
@@ -300,7 +315,6 @@ with tab_compare:
             "Citations",
             f"A: {len(res_a.get('citations',[]))} · B: {len(res_b.get('citations',[]))}",
         )
-
 # ══════════════════════════════════════════════════════════════════════════════
 # TAB 4: PIPELINE INSPECTOR (MODIFIED FULL-WIDTH LAYOUT)
 # ══════════════════════════════════════════════════════════════════════════════
@@ -341,7 +355,7 @@ with tab_pipeline:
 ▼
 ┌───────────────────────────────────────────────────────────────────────────────────────┐
 │  Node 4: critic_node                                                                  │
-│  Validation Evaluator Model: Groq LLaMA 3.3 70B (High-throughput parsing architecture)│
+│  Validation Evaluator Model: Groq GPT-OSS 20B (High-throughput parsing architecture)│
 │  Scans synthesis payloads against hallucination models, scoring confidence metric 0-1 │
 └──────────────────────────────────────────┬────────────────────────────────────────────┘
 │

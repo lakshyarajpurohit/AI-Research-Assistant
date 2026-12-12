@@ -126,7 +126,7 @@ Answer:"""
 
 # ── Node 4: Critic ────────────────────────────────────────────────────────────
 def critic_node(state: ResearchState) -> dict:
-    llm = get_llm("LLaMA 3.3 70B (Groq)", temperature=0.0)
+    llm = get_llm("GPT-OSS 20B (Groq)", temperature=0.0)
 
     prompt = f"""Evaluate this research answer. Respond ONLY with valid JSON, no markdown, no explanation.
 
